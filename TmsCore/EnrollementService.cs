@@ -1,7 +1,8 @@
-public class EnrollmentService{
+public class EnrollmentService
+{
     public EnrollmentRecord ProcessRegistration(Student? student, Course? course)
     {
-    // TODO 1: Guard clauses
+        // TODO 1: Guard clauses
         if (student is null)
             throw new ArgumentNullException(nameof(student));
 
@@ -16,12 +17,12 @@ public class EnrollmentService{
         {
             >= 3.5m => "Honors",
             >= 2.5m => "Good Standing",
-            _ => "Academic Warning"
+            _ => "Academic Warning",
         };
 
         Console.WriteLine($"{student.Name} is in {standing}.");
 
-    // TODO 3: Return new EnrollmentRecord
+        // TODO 3: Return new EnrollmentRecord
         return new EnrollmentRecord(student.Id, course.Code, DateTime.UtcNow);
     }
 }
