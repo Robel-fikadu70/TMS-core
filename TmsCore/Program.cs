@@ -40,27 +40,52 @@
 // var duplicate = new EnrollmentRecord("STU-001", "CS-401", enrollment.EnrolledAt);
 // Console.WriteLine($"Same data? {enrollment == duplicate}"); // True
 
-// ---- EXERCISE 3 (PART 2) ----
-var course = new Course { Code = "CS-401", Title = "Advanced C#", Capacity = 30 };
-Console.WriteLine($"Course: {course.Title} (Capacity: {course.Capacity})");
-// Invalid capacity — should throw
-try
+// // ---- EXERCISE 3 (PART 2) ----
+// var course = new Course { Code = "CS-401", Title = "Advanced C#", Capacity = 30 };
+// Console.WriteLine($"Course: {course.Title} (Capacity: {course.Capacity})");
+// // Invalid capacity — should throw
+// try
+// {
+//     course.Capacity = -5;
+// }
+// catch (ArgumentOutOfRangeException ex)
+// {
+//     Console.WriteLine($"Caught: {ex.Message}");
+// }
+// // Invalid title — should throw
+// try
+// {
+//     course.Title = "";
+// }
+// catch (ArgumentException ex)
+// {
+//     Console.WriteLine($"Caught: {ex.Message}");
+// }
+
+// var s = new Student { Id = "S1", Name = "Abeba", Age = 20, GPA = 3.8m };
+// Console.WriteLine($"Student: {s.Name}, GPA: {s.GPA}");
+// These should throw — try each one:
+// new Student { Id = "S2", Name = "", Age = 20, GPA = 3.0m };
+// new Student { Id = "S3", Name = "Test", Age = 12, GPA = 3.0m };
+// new Student { Id = "S4", Name = "Test", Age = 20, GPA = 5.0m };
+
+void PrintGradeReport(IEnumerable<IGradable> assessments)
 {
-    course.Capacity = -5;
+    Console.WriteLine("--- Grade Report ---");
+    foreach (var item in assessments)
+    {
+        Console.WriteLine($"{item.Title}: {item.CalculateGrade():F2}%");
+    }
 }
-catch (ArgumentOutOfRangeException ex)
-{
-    Console.WriteLine($"Caught: {ex.Message}");
-}
-// Invalid title — should throw
-try
-{
-    course.Title = "";
-}
-catch (ArgumentException ex)
-{
-    Console.WriteLine($"Caught: {ex.Message}");
-}
+
+IGradable[] cohortAssessments = [
+    new Quiz { Title = "C# Basics", CorrectAnswers = 18, TotalQuestions = 20 }, 
+    new LabAssignment { Title = "Registration API", FunctionalityScore = 90m, CodeQualityScore=85m }
+];
+
+PrintGradeReport(cohortAssessments);
+
+
 
 
 
