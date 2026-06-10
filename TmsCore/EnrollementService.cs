@@ -1,5 +1,9 @@
+public delegate void EnrollmentListener(Student student);
+
 public class EnrollmentService
 {
+    public Action<Student>? Listener { get; set; }
+
     public EnrollmentRecord ProcessRegistration(Student? student, Course? course)
     {
         // TODO 1: Guard clauses
@@ -24,5 +28,14 @@ public class EnrollmentService
 
         // TODO 3: Return new EnrollmentRecord
         return new EnrollmentRecord(student.Id, course.Code, DateTime.UtcNow);
+    }
+
+    public void FinalizeEnrollment(Student student)
+    {
+        Console.WriteLine("Persisting to database...");
+        if (Listener != null)
+        {
+            Listener(student);
+        }
     }
 }
